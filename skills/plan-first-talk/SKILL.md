@@ -7,40 +7,40 @@ description: Makes a one-page plan for a first talk with a possible customer or 
 
 This skill does two jobs. Before the talk, make the page. After the talk, turn the notes into a summary.
 
-`SKILL_DIR` below means the folder that holds this file.
-
 ## Before the talk: make the page
 
 1. **Read what the user gave you.** You need who they are meeting and what the user sells or does. If you can't tell what the user sells or does, ask that one question. The start time, length and meeting link are optional.
-2. **Start a plan file.** Leave out any option you don't have.
+2. **Start the plan.** Read [the question set](assets/base_talk.json) and copy it into a plan of your own. Then:
+   - Add an `id` of 12 random letters and numbers. A new talk always gets a new `id`.
+   - Fill in `name`, `org`, `start` and `join` if you have them. Leave out any you don't have.
+   - Set `title` to "First talk with Sam at Sam's Bakery", using the real names.
+   - Set `minutes` to the length of the talk, from 10 to 120. Change each step's `min` so they add up to it, with at least 1 minute each.
 
-   ```
-   python3 SKILL_DIR/scripts/first_talk.py new --out talk.json --name "Sam" --org "Sam's Bakery" --start 2027-01-05T10:00 --minutes 25 --join https://example.com/meet
-   ```
-
-   The start time has no time zone, so the page shows it in the time zone of the device that opens it. Add an offset, such as `2027-01-05T10:00-06:00`, when the user names a zone.
-3. **Fit the plan to this person.** Edit `talk.json`:
+   Write `start` like `2027-01-05T10:00`. It has no time zone, so the page shows it in the time zone of the device that opens it. Add an offset, such as `2027-01-05T10:00-06:00`, when the user names a zone.
+3. **Fit the plan to this person.**
    - Rewrite the questions in "Look for the leak" so they match the kind of business the person runs.
    - Change a "why" when you know something about the person that makes it clearer.
    - For a talk under 20 minutes, cut questions until about one is left for every two minutes.
    - Keep the last question, which sets the next day to talk.
-4. **Build the page.**
+4. **Check the plan** and fix anything that is off:
+   - The steps' `min` values add up to `minutes`.
+   - There are 2 to 7 steps, and each one has a name, a goal and at least one question.
+   - Every question has `ask`, `why` and `listen`, and at least one question is marked `must`.
+   - `join` starts with `https://`.
+   - The only fields in curly brackets are `{name}`, `{org}` and `{minutes}`.
+5. **Make the page.** Read [the page](references/page.md) and follow the note at its top. Write the result to `first-talk.html`.
+6. **Hand over `first-talk.html`** as a file the user can open. Tell them in one or two sentences what you changed for this person, that their notes stay in the browser they type them in, and to copy their notes before they close the page. If they want it on a phone, tell them to open the file in the phone's browser, because a file preview may not run the clock or save notes.
 
-   ```
-   python3 SKILL_DIR/scripts/first_talk.py build talk.json --out first-talk.html
-   ```
+To change a page you already made, keep its `id`, so the notes typed into it stay.
 
-   The script checks the plan first. Fix each line that starts with `FIX:` and build again. Read each `LOOK AT:` line and decide.
-5. **Hand over `first-talk.html`** as a file the user can open. Tell them in one or two sentences what you changed for this person, that their notes stay in the browser they type them in, and to copy their notes before they close the page. If they want it on a phone, tell them to open the file in the phone's browser, because a file preview may not run the clock or save notes.
-
-If you can't run Python here, write the same plan as a table in the chat: step, minutes, question, why, listen for. Use the questions in `SKILL_DIR/assets/base_talk.json`.
+If you can't make files here, write the same plan as a table in the chat: step, minutes, question, why, listen for.
 
 ## What goes in the plan file
 
 | Field | What it holds |
 |---|---|
 | `title`, `lead`, `after` | The heading, the one goal of the talk, and what to do when it ends |
-| `id` | Made by `new`. Leave it as it is, so a page you build again keeps its notes |
+| `id` | 12 random letters and numbers. It keeps this talk's notes apart from every other talk's |
 | `minutes` | The length of the talk. The steps' `min` values must add up to it |
 | `name`, `org`, `start`, `join` | Optional details about this talk |
 | `steps` | 2 to 7 steps, each with `name`, `min`, `goal` and `questions` |

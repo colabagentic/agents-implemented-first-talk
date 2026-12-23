@@ -1,8 +1,18 @@
+# The page
+
+This is the whole page. Copy everything inside the code block below into a new file named `first-talk.html`, and change only these three spots:
+
+- `PLAN_TITLE_HERE` is in two places. Put the plan's `title` there. Write `&` as `&amp;` and `<` as `&lt;`.
+- `PLAN_JSON_HERE` is in one place. Put the whole finished plan there, as JSON. Write every `<` inside it as `\u003c`.
+
+Leave every other line as it is. The clock, the tick boxes and the notes depend on them.
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>@@TITLE@@</title>
+<title>PLAN_TITLE_HERE</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light dark;--band:#141414;--red:light-dark(#b0301f,#f08a75);--gold:#f6d58a;--bg:light-dark(#faf7f0,#1d1b18);--soft:light-dark(#f1ece0,#282520);--ink:light-dark(#141414,#f5f0e6);--mute:light-dark(#5d574b,#bfb7a6);--line:light-dark(#d5cdbb,#454037);--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -65,7 +75,7 @@ dd{margin:0}
 </head>
 <body>
 <header class="band dark"><div class="in">
-<h1>@@TITLE@@</h1>
+<h1>PLAN_TITLE_HERE</h1>
 <p class="lead" id="lead"></p>
 <div class="fields">
 <label>Their first name<input id="f-name" autocomplete="off"></label>
@@ -84,15 +94,16 @@ dd{margin:0}
 <div class="btns"><button class="btn main" id="copy" type="button">Copy my notes</button><button class="btn" id="clear" type="button">Clear this page</button><span id="msg" role="status"></span></div>
 <textarea id="out" aria-label="Your notes to copy" readonly hidden></textarea>
 </div></footer>
-<script type="application/json" id="plan">@@PLAN@@</script>
+<script type="application/json" id="plan">PLAN_JSON_HERE</script>
 <script>
 (() => {
 const $ = id => document.getElementById(id);
 const P = JSON.parse($('plan').textContent);
+P.minutes = P.steps.reduce((n, s) => n + s.min, 0);
 const BLANK = {name: '___', org: 'your group'};
 const START = P.start ? Date.parse(P.start) : 0;
 const LENGTH = P.minutes * 60000;
-const KEY = 'first-talk:' + P.id;
+const KEY = 'first-talk:' + (P.id || P.title + (P.start || ''));
 const empty = () => ({asked: {}, notes: {}, name: P.name || '', org: P.org || '', began: 0});
 let state = empty();
 
@@ -112,7 +123,7 @@ const when = m => START ? new Date(START + m * 60000).toLocaleTimeString([], {ho
 
 $('lead').innerHTML = rich(P.lead);
 $('after').innerHTML = rich(P.after);
-if (P.join) { $('join').href = P.join; $('join').hidden = false; } else $('go').classList.add('main');
+if (/^https:\/\//.test(P.join || '')) { $('join').href = P.join; $('join').hidden = false; } else $('go').classList.add('main');
 if (START) $('go').textContent = 'We started late, start now';
 $('path').style.gridTemplateColumns = P.steps.map(s => `minmax(104px,${s.min}fr)`).join(' ');
 $('path').innerHTML = P.steps.map(s => `<li id="p-${s.id}"><a href="#${s.id}"><small>${when(s.from)}</small><strong>${esc(s.name)}</strong><small>${s.min} min</small></a></li>`).join('');
@@ -189,3 +200,4 @@ paint(); tick(); setInterval(tick, 1000);
 </script>
 </body>
 </html>
+```

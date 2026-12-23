@@ -22,17 +22,17 @@ It is made for people who sell their own work, such as shop owners, coaches, fre
 
 ## What it runs, and what happens to your data
 
-- The plugin has one skill and one short Python script. The script uses only what comes with Python 3. It installs nothing.
-- The script reads the plugin's own two template files and the plan file it made. It writes only the plan and the page.
-- The script and the page do not send or fetch anything. The page links to your meeting only if you give it a meeting link.
+- The plugin is one skill made of plain text files. It has no program to run and installs nothing.
+- The assistant fills in the page from the plugin's own template and saves it as one file for you. The page has a small script inside it for the clock, the tick boxes and your notes. It runs only in your browser.
+- The page does not send or fetch anything. The page links to your meeting only if you give it a meeting link.
 - Your notes are saved in the browser you type them in. They do not move to your other devices. Copy them before you close the page. To erase them, tap "Clear this page" twice.
-- The assistant reads what you type or paste into the chat, including the person's name and your notes. Names and links you give it are also saved in the plan and the page. Leave out anything the other person asked you to keep private.
+- The assistant reads what you type or paste into the chat, including the person's name and your notes. Names and links you give it are also saved in the page. Leave out anything the other person asked you to keep private.
 - The plugin never sends a message for you.
 
 ## If something goes wrong
 
 - **You didn't get a page.** Ask the assistant what the error says, and have it try again.
-- **The assistant can't run Python.** It writes the same plan as a table in the chat.
+- **The assistant can't make files.** It writes the same plan as a table in the chat.
 - **Your notes are gone.** They stay in one browser on one device. A private window erases them when you close it.
 - **The clock or tick boxes don't work on your phone.** You may be looking at a file preview. Open the page in your phone's browser.
 - **The start time is wrong.** The page uses the time zone of the device that opens it. Tell the assistant which time zone you mean.
