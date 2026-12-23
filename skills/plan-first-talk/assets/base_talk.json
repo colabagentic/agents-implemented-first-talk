@@ -1,0 +1,144 @@
+{
+ "title": "First talk",
+ "minutes": 25,
+ "name": "",
+ "org": "",
+ "lead": "Find the one problem that costs them the most. Save your ideas for the next talk.",
+ "steps": [
+  {
+   "name": "Open",
+   "min": 2,
+   "goal": "Find out how long you have and why they said yes to this talk.",
+   "questions": [
+    {
+     "ask": "Hi {name}, does {minutes} minutes still work for you?",
+     "why": "You learn the real time limit before you plan around it.",
+     "listen": "A hard stop. If time is short, go straight to the real example.",
+     "must": true
+    },
+    {
+     "ask": "What made you want to talk now?",
+     "why": "The reason they came today is often close to the real problem.",
+     "listen": "A deadline, a bad week, or something that just changed.",
+     "must": true
+    }
+   ]
+  },
+  {
+   "name": "Where they want to go",
+   "min": 4,
+   "goal": "Learn the goal first, so you can tell which problem is in its way.",
+   "questions": [
+    {
+     "ask": "What would make this a good year for {org}?",
+     "why": "A problem matters more when it blocks something they care about.",
+     "listen": "A number, a date, or a person they want to help.",
+     "then": ["How will you know you got there?"],
+     "must": true
+    },
+    {
+     "ask": "Who does the work today?",
+     "why": "You learn how big the group is and who carries the most.",
+     "listen": "One person's name that keeps coming up.",
+     "then": ["About how many customers do they look after in a month?"],
+     "must": true
+    }
+   ]
+  },
+  {
+   "name": "Look for the leak",
+   "min": 6,
+   "goal": "Ask each one. When you hear a yes, ask what it cost last month.",
+   "questions": [
+    {
+     "ask": "Can I go through a few places where time and money tend to slip away?",
+     "why": "People live with a problem so long that they stop seeing it. A short list helps them spot it.",
+     "listen": "The one they talk about longest. Write down their exact words.",
+     "each": [
+      "When someone new contacts you, how long until they hear back?",
+      "Did you have to say no to any work last month?",
+      "What do you type or copy over and over?",
+      "What gets done twice because it was wrong the first time?",
+      "Which bill surprised you lately?",
+      "What only gets done if you do it yourself?"
+     ],
+     "must": true
+    }
+   ]
+  },
+  {
+   "name": "One real example",
+   "min": 5,
+   "goal": "Get the story of one real time it happened.",
+   "questions": [
+    {
+     "ask": "Tell me about the last time that happened. What came first?",
+     "why": "A true story has details that a general answer leaves out.",
+     "listen": "The moment somebody had to stop and fix something.",
+     "then": ["What happened next?", "Who had to step in?"],
+     "must": true
+    }
+   ]
+  },
+  {
+   "name": "Check you have it right",
+   "min": 4,
+   "goal": "Say the problem back once, in their words, with a number.",
+   "questions": [
+    {
+     "ask": "Here is what I heard: ___ costs you about ___ a month. What did I get wrong?",
+     "why": "Asking what is wrong gets you a truer answer than asking if you are right.",
+     "listen": "A fix to your number. Write down the new one.",
+     "must": true
+    },
+    {
+     "ask": "How many hours a week go into it?",
+     "why": "This is your starting number. You need it later to show what changed.",
+     "listen": "The hours, and whose hours they are.",
+     "must": true
+    }
+   ]
+  },
+  {
+   "name": "What comes next",
+   "min": 4,
+   "goal": "Learn what failed before, who decides, and when you talk again.",
+   "questions": [
+    {
+     "ask": "What have you already tried?",
+     "why": "You won't bring back a fix that already failed.",
+     "listen": "What they tried, and the reason they stopped.",
+     "then": ["What else?"],
+     "must": true
+    },
+    {
+     "ask": "Who else needs to agree before anything changes?",
+     "why": "It is better to meet that person early than at the very end.",
+     "listen": "A name and what that person cares about.",
+     "must": true
+    },
+    {
+     "ask": "If this were fixed, what would you do with the time?",
+     "why": "This is what the fix is worth to them.",
+     "listen": "The thing they miss doing.",
+     "must": false
+    },
+    {
+     "ask": "Can we pick a day to talk again?",
+     "why": "A day on the calendar keeps the talk from fading away.",
+     "listen": "A real day and time.",
+     "must": true
+    }
+   ]
+  }
+ ],
+ "ifs": [
+  ["They ask for a price", "\"I don't know enough to give you a fair one yet. Can I ask you a few more questions first?\""],
+  ["They ask what you do", "Answer in one sentence. Then go back to your next question."],
+  ["You think of a fix", "Write it down and keep listening. You can bring it to the next talk."],
+  ["They go off topic", "\"I want to make sure I use your time well. Can we go back to ___?\""],
+  ["They run out of time", "Skip to \"Can we pick a day to talk again?\""],
+  ["You are not the right help", "Tell them so. If you know someone who is, offer to connect them."]
+ ],
+ "after": "Copy your notes and paste them back into the chat. You get a short summary, their numbers in one place, and a follow-up message to edit and send yourself."
+}

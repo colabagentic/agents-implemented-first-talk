@@ -1,0 +1,15 @@
+{
+  "name": "agents-implemented-first-talk",
+  "displayName": "Agents Implemented First Talk",
+  "version": "1.0.0",
+  "description": "Makes a one-page plan for a first talk with a possible customer or client, with a live clock, the questions to ask and room for notes. Afterward it turns your notes into a short summary.",
+  "author": {
+    "name": "Agents Implemented",
+    "email": "marcell@agentsimplemented.com",
+    "url": "https://agentsimplemented.com"
+  },
+  "homepage": "https://agentsimplemented.com",
+  "repository": "https://github.com/colabagentic/agents-implemented-first-talk",
+  "license": "MIT",
+  "keywords": ["sales call", "discovery call", "call plan", "client intake", "small business"]
+}
