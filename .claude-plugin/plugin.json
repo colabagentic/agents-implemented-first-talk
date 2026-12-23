@@ -10,6 +10,7 @@
   },
   "homepage": "https://agentsimplemented.com",
   "repository": "https://github.com/colabagentic/agents-implemented-first-talk",
+  "privacyPolicyUrl": "https://github.com/colabagentic/agents-implemented-first-talk/blob/main/PRIVACY.md",
   "license": "MIT",
   "keywords": ["sales call", "discovery call", "call plan", "client intake", "small business"]
 }

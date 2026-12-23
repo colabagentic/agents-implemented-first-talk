@@ -29,6 +29,8 @@ It is made for people who sell their own work, such as shop owners, coaches, fre
 - The assistant reads what you type or paste into the chat, including the person's name and your notes. Names and links you give it are also saved in the page. Leave out anything the other person asked you to keep private.
 - The plugin never sends a message for you.
 
+Read the full [privacy policy](https://github.com/colabagentic/agents-implemented-first-talk/blob/main/PRIVACY.md).
+
 ## If something goes wrong
 
 - **You didn't get a page.** Ask the assistant what the error says, and have it try again.
